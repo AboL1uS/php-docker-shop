@@ -1,0 +1,147 @@
+/* Общий стиль сайта. Цвета берутся из переменных, а переменные задаёт класс темы на <body>. */
+
+/* Светлая тема */
+.theme-light {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #222222;
+    --link: #0066cc;
+    --accent: #0066cc;
+    --accent-text: #ffffff;
+    --ok: #166534;
+    --ok-bg: #dcfce7;
+    --error: #991b1b;
+    --error-bg: #fee2e2;
+    --border: #e5e7eb;
+    --th-bg: #f1f5f9;
+}
+
+/* Тёмная тема */
+.theme-dark {
+    --bg: #14171c;
+    --card: #1f242c;
+    --text: #e6e8eb;
+    --link: #7ab7ff;
+    --accent: #3b82f6;
+    --accent-text: #ffffff;
+    --ok: #86efac;
+    --ok-bg: #143523;
+    --error: #fca5a5;
+    --error-bg: #3b1515;
+    --border: #353c47;
+    --th-bg: #2a303a;
+}
+
+/* Для людей с нарушением цветовосприятия: синий и оранжевый вместо красного и зелёного,
+   тёмный текст на белом, ссылки всегда подчёркнуты, сообщения различаются значком и текстом */
+.theme-colorblind {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --text: #000000;
+    --link: #0072B2;
+    --accent: #0072B2;
+    --accent-text: #ffffff;
+    --ok: #004c7a;
+    --ok-bg: #e6f2fa;
+    --error: #7a4a00;
+    --error-bg: #fff2d9;
+    --border: #000000;
+    --th-bg: #eeeeee;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+a { color: var(--link); }
+.theme-colorblind a { text-decoration: underline; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+nav a {
+    margin-right: 16px;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+.theme-colorblind nav a { text-decoration: underline; }
+nav .user { display: flex; align-items: center; gap: 12px; }
+nav .user a { margin-right: 0; }
+
+.card {
+    background: var(--card);
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+}
+th { background-color: var(--th-bg); }
+
+/* Формы */
+form label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+input[type="text"], input[type="password"], input[type="file"], select {
+    display: block;
+    margin-top: 4px;
+    padding: 8px;
+    width: 100%;
+    max-width: 360px;
+    box-sizing: border-box;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+form.inline {
+    display: inline;
+    margin: 0;
+}
+
+button {
+    padding: 8px 16px;
+    cursor: pointer;
+    color: var(--accent-text);
+    background: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    font-size: 14px;
+}
+button:hover { opacity: 0.85; }
+
+/* Сообщения: кроме цвета, у них есть рамка и значок/слово в тексте (✓ или ✗) */
+.msg-ok, .msg-error {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 2px solid currentColor;
+}
+.msg-ok { color: var(--ok); background: var(--ok-bg); }
+.msg-error { color: var(--error); background: var(--error-bg); border-style: dashed; }

@@ -1,0 +1,8 @@
+﻿# Локальные переменные окружения
+.env
+
+# Служебное
+.claude/
+CLAUDE.md
+*.docx
+screenshots/

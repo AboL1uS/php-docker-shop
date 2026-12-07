@@ -1,0 +1,45 @@
+services:
+  web:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Корень сайта — только public/, остальные файлы проекта из браузера недоступны
+      - ./public:/var/www/html
+      # Классы и служебный код — вне корня сайта
+      - ./src:/var/www/src
+
+  db:
+    image: mysql:8.4 
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # $$ — экранирование: переменная раскроется внутри контейнера, а не в compose
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  nginx:
+      image: nginx:alpine
+      ports:
+        - "${WEB_PORT}:80"
+      volumes:
+        - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+        - ./nginx/html:/usr/share/nginx/html:ro
+      depends_on:
+      -   web
+volumes:
+  db_data:
